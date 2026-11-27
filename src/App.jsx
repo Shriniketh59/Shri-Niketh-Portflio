@@ -1,80 +1,83 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  BriefcaseBusiness,
-  CheckCircle2,
-  Mail,
-  MapPin,
-  Menu,
-  Phone,
-  RotateCcw,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowUpRight, Mail, Menu, Phone, Volume2, VolumeX, X } from 'lucide-react';
 
 const Github = ({ size = 20 }) => React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, React.createElement('path', { d: 'M12 .5C5.65 .5 .5 5.65 .5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18.91-.25 1.89-.38 2.87-.38.98 0 1.96.13 2.87.38 2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35 .5 12 .5Z' }));
 
 const Linkedin = ({ size = 20 }) => React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, React.createElement('path', { d: 'M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01Z' }));
 
-const nav = ['Home', 'About', 'Projects', 'Experience', 'Skills', 'Languages', 'Contact'];
-
-const fadeUp = {
-  initial: { opacity: 0, y: 26 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.5, ease: 'easeOut' },
-};
+const nav = ['About', 'Projects', 'Experience', 'Skills', 'Contact'];
 
 const experiences = [
   {
-    role: 'Full Stack Developer',
+    role: 'Chairperson, Yoga Club',
+    org: 'Sri Ramachandra Institute of Higher Education and Research',
+    period: 'Oct 2026 - Present',
+    location: 'Chennai, On-site',
+    outcomes: ['Lead and coordinate the SRIHER Yoga Club, including event planning and execution.', 'Organise student participation in yoga sessions, awareness programmes and university events.'],
+  },
+  {
+    role: 'Full Stack Developer (SaaS)',
     org: 'Aspiration Cleantech Ventures',
     period: 'May 2026 - Jul 2026',
-    location: 'Chennai, Tamil Nadu - Hybrid',
-    type: 'Internship',
-    outcomes: ['Built SaaS product screens and API-connected workflows.', 'Improved dashboards, HR modules, and frontend/backend integration.', 'Worked with React, Node.js, REST APIs, and MongoDB patterns.'],
-    skills: ['React', 'Node.js', 'SaaS', 'REST APIs'],
+    location: 'Chennai, Hybrid',
+    outcomes: ['Developed and maintained SaaS web applications with responsive interfaces and backend APIs.', 'Integrated databases and implemented authentication and authorisation.'],
   },
   {
     role: 'Digital Marketing Intern',
     org: 'Aspiration Cleantech Ventures',
     period: 'Jun 2026 - Jul 2026',
-    location: 'Chennai, Tamil Nadu - Hybrid',
-    type: 'Growth + SaaS',
-    outcomes: ['Supported campaign planning and brand visibility workflows.', 'Connected marketing execution with SaaS product positioning.', 'Collaborated on content and customer engagement strategies.'],
-    skills: ['Campaigns', 'SaaS', 'Content', 'Analytics'],
+    location: 'Chennai, Hybrid',
+    outcomes: ['Helped plan and run campaigns, social content and email marketing.', 'Did keyword research, basic SEO and campaign performance reporting.'],
   },
   {
     role: 'Data Science Intern',
     org: 'Infotact Solutions',
     period: 'Apr 2026 - Jun 2026',
-    location: 'Bengaluru South, Karnataka - Remote',
-    type: 'AI / ML',
-    outcomes: ['Worked on data analysis, model evaluation, and ML workflows.', 'Explored neural networks and practical dataset pipelines.', 'Strengthened Python, preprocessing, and experiment documentation.'],
-    skills: ['Python', 'ML', 'Neural Networks', 'Data Analysis'],
+    location: 'Bengaluru, Remote',
+    outcomes: ['Assisted with data collection, preprocessing and exploratory analysis in Python.', 'Visualised trends and developed basic machine learning models.'],
   },
   {
     role: 'Machine Learning Intern',
     org: 'Cognifyz Technologies',
     period: 'Apr 2026 - May 2026',
-    location: 'Nagpur, Maharashtra - Remote',
-    type: 'Model Building',
-    outcomes: ['Built preprocessing and feature engineering workflows.', 'Evaluated model performance and improved project reasoning.', 'Practiced clean ML experimentation and technical reporting.'],
-    skills: ['Feature Engineering', 'Python', 'Scikit-learn'],
+    location: 'Nagpur, Remote',
+    outcomes: ['Assisted with preprocessing, feature engineering and model development.', 'Evaluated model performance and documented results.'],
   },
   {
     role: 'Cyber Security Analyst',
     org: 'Infotact Solutions',
     period: 'May 2025 - Jun 2026',
-    location: 'Bengaluru, Karnataka',
-    type: 'Security',
-    outcomes: ['Assisted with vulnerability assessment and security monitoring.', 'Studied small-business network risks and mitigation patterns.', 'Built practical awareness of defensive security workflows.'],
-    skills: ['Cybersecurity', 'Network Security', 'Assessment'],
+    location: 'Bengaluru',
+    outcomes: ['Helped identify vulnerabilities and monitor security events.', 'Supported vulnerability assessment, network security analysis and documentation.'],
+  },
+  {
+    role: 'Mobile App Developer Intern',
+    org: 'Road Pilot',
+    period: 'May 2024 - Jul 2024',
+    location: 'Uttar Pradesh, Remote',
+    outcomes: ['Contributed to the design and development of the Road Pilot mobile app.', 'Took part in debugging, testing and performance work.'],
   },
 ];
 
 const projects = [
+  {
+    title: 'AVENZA AI',
+    desc: 'Multi-agent assistant for finance and technology work that answers from your documents, memory, news and web search, with cited sources.',
+    tags: ['Next.js', 'Flask', 'ChromaDB', 'RAG'],
+    link: 'https://github.com/Shriniketh59/avenza-ai',
+  },
+  {
+    title: 'Longitudinal Brain Tumour Segmentation',
+    desc: 'Research and education project that classifies and segments tumours in MRI scans and tracks their volume over time.',
+    tags: ['PyTorch', 'MONAI', 'FastAPI', 'Next.js'],
+    link: 'https://github.com/Shriniketh59/longitudinal-brain-tumour-segmentation',
+  },
+  {
+    title: 'SRIHER Yoga Club Website',
+    desc: 'Mobile-first website for the yoga community at Sri Ramachandra Institute of Higher Education and Research.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    link: 'https://github.com/Shriniketh59/sriher-yoga-club',
+  },
   {
     title: 'Nova AI',
     category: 'Agentic AI Platform',
@@ -156,284 +159,178 @@ const projects = [
 
 
 const languageItems = [
-  { lang: 'English', level: 'Professional working proficiency', pct: 90, use: 'Technical writing, interviews, documentation, and team communication.' },
-  { lang: 'Tamil', level: 'Native proficiency', pct: 100, use: 'Native communication, collaboration, and local stakeholder interaction.' },
-  { lang: 'German', level: 'Elementary proficiency', pct: 25, use: 'Basic reading, greetings, and beginner-level learning progress.' },
+  { lang: 'Tamil', level: 'Native proficiency' },
+  { lang: 'English', level: 'Professional working proficiency' },
 ];
 
-function IntroScreen() {
-  const [started, setStarted] = useState(false);
-  const [ended, setEnded] = useState(false);
+const skillGroups = [
+  { title: 'Technical', items: ['React', 'JavaScript', 'HTML', 'CSS', 'Node.js', 'Express', 'Python', 'SQL', 'Git', 'GitHub', 'AI / ML', 'Generative AI', 'Prompt Engineering', 'Data Analytics'] },
+  { title: 'Management', items: ['Leadership', 'Event Management', 'Marketing', 'Team Coordination', 'Communication', 'Planning', 'Documentation', 'Collaboration', 'Presentation', 'Problem Solving'] },
+];
+
+const outputs = {
+  'AVENZA AI': [['avenza-sources', 'Answer with cited sources'], ['avenza-flow', 'Diagram redrawn as a flow chart'], ['avenza-files', 'Invoice checked against a contract']],
+  'Longitudinal Brain Tumour Segmentation': [['brain-dashboard', 'Study dashboard'], ['brain-segment', 'Tumour subregion segmentation'], ['brain-performance', 'Scores on held-out data']],
+  'Restaurant Demand Forecasting': [['food-forecast', 'Forecasts compared with actual sales']],
+  'AI Aircraft Collision Analysis': [['aircraft-shap', 'SHAP feature influence']],
+  'Machine Learning Tasks': [['ml-importance', 'Feature importance'], ['ml-price', 'Price range against rating']],
+};
+
+function ProjectDashboard() {
+  const featured = projects.filter((project) => outputs[project.title]);
+  const [title, setTitle] = useState(featured[0].title);
+  const [shot, setShot] = useState(0);
+  const project = featured.find((item) => item.title === title);
+  const [file, caption] = outputs[title][shot];
+
+  return (
+    <div className="dashboard">
+      <div className="dash-list">
+        {featured.map((item) => (
+          <button type="button" key={item.title} aria-pressed={item.title === title} onClick={() => { setTitle(item.title); setShot(0); }}>
+            {item.title}
+          </button>
+        ))}
+      </div>
+      <div className="dash-view">
+        <a href={`/outputs/${file}.webp`} target="_blank" rel="noreferrer" className="screen">
+          <img src={`/outputs/${file}.webp`} alt={`${title}: ${caption}`} />
+        </a>
+        <div className="shots">
+          {outputs[title].map(([id, label], i) => (
+            <button type="button" key={id} aria-pressed={i === shot} onClick={() => setShot(i)}>{label}</button>
+          ))}
+        </div>
+        <h3>{project.title}</h3>
+        <p>{project.desc}</p>
+        <p className="tags">{project.tags.join(', ')}</p>
+        <a className="repo" href={project.link} target="_blank" rel="noreferrer">View code on GitHub <ArrowUpRight size={16} /></a>
+      </div>
+    </div>
+  );
+}
+
+function Hero() {
   const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const handleVideoEnd = () => {
-    setEnded(true);
-  };
-
-  const handleStart = async () => {
+  const toggleSound = () => {
     const video = videoRef.current;
-    if (!video) return;
-
-    setStarted(true);
-    setEnded(false);
-    video.currentTime = 0;
-    video.muted = false;
-
-    try {
-      await video.play();
-    } catch {
-      video.muted = true;
-      try {
-        await video.play();
-      } catch {
-        // Ignore autoplay blocking in browsers that still reject playback.
-      }
+    video.muted = !muted;
+    if (muted) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
     }
+    setMuted(!muted);
   };
 
   return (
-    <div className={`intro-screen ${started ? 'playing' : ''} ${ended ? 'ended' : ''}`}>
-      <video ref={videoRef} src="/intro.mp4" preload="metadata" playsInline muted onEnded={handleVideoEnd} className="intro-video" />
-      <div className="intro-shade" />
-      {ended && (
-        <div className="intro-hero">
-          <h1>Shri Niketh R</h1>
-          <span>B.Tech in AI & Data Science</span>
-        </div>
-      )}
-      {(!started || ended) && (
-        <button className={ended ? 'intro-play is-replay' : 'intro-play'} onClick={handleStart} aria-label={ended ? 'Replay intro video' : 'Start intro video'}>
-          {ended ? <RotateCcw size={24} /> : <span>Start</span>}
+    <header className="hero" id="top">
+      <h1 className="sr-only">Shri Niketh R, aspiring Generative AI engineer and entrepreneur</h1>
+      <div className="hero-frame">
+        <video ref={videoRef} src="/intro.mp4" poster="/intro-poster.jpg" autoPlay={!reduceMotion} muted playsInline aria-hidden="true" />
+        <button type="button" className="sound" onClick={toggleSound}>
+          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+          {muted ? 'Play with sound' : 'Mute'}
         </button>
-      )}
-      <div className="intro-scroll"><span>{started ? 'Scroll for more' : 'Press start'}</span><i /></div>
-    </div>
+      </div>
+    </header>
   );
 }
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activePage, setActivePage] = useState('home');
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const hideNavigation = activePage === 'home' && !scrolled;
-    document.body.classList.toggle('intro-active', hideNavigation);
-    return () => document.body.classList.remove('intro-active');
-  }, [activePage, scrolled]);
-
-  const goToPage = (page) => {
-    setActivePage(page);
-    setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const pageClass = (page, extra = '') => `page-view ${extra} ${activePage === page ? 'active' : ''}`;
 
   return (
-    <motion.div className="site-shell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7 }}>
-        <div className="site-bg" />
-        <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-          <div className="nav-links">
-            {nav.map((item) => {
-              const page = item.toLowerCase();
-              return (
-                <a key={item} href={`#${page}`} className={activePage === page ? 'active' : ''} onClick={(event) => { event.preventDefault(); goToPage(page); }}>
-                  {item}
+    <>
+      <nav className="nav">
+        <a className="brand" href="#top">Shri Niketh R</a>
+        <button type="button" className="menu-button" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+        <div className={menuOpen ? 'links open' : 'links'}>
+          {nav.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
+        </div>
+      </nav>
+
+      <Hero />
+
+      <main>
+        <section id="about" className="about">
+          <img src="/profile.png" alt="Shri Niketh R" />
+          <div>
+            <h2>About</h2>
+            <p>Hello! I am <strong>Shri Niketh R</strong>, a B.Tech student specializing in <strong>Computer Science Engineering (Artificial Intelligence and Data Analytics)</strong> with a strong passion for <strong>Software Engineering, Artificial Intelligence, Machine Learning, Generative AI, and Prompt Engineering</strong>.</p>
+            <p>I enjoy building intelligent software solutions that solve real-world problems through technology. My interests span AI-powered applications, full-stack web development, data-driven systems, and modern software engineering practices.</p>
+            <p>Throughout my academic journey, I have worked on projects including <strong>NOVA AI</strong>, an <strong>AI-Based Grievance and Complaint Management System</strong>, and research work published in the <strong>R-Square Journal</strong>. These experiences have enhanced my understanding of AI application development, software design, teamwork, and innovation.</p>
+            <dl>
+              <div><dt>Degree</dt><dd>B.Tech CSE, AI and Data Analytics</dd></div>
+              <div><dt>Batch</dt><dd>2024 to 2028</dd></div>
+              <div><dt>Location</dt><dd>Chennai, India</dd></div>
+              <div><dt>Languages</dt><dd>{languageItems.map((l) => `${l.lang} (${l.level.replace(' proficiency', '').toLowerCase()})`).join(', ')}</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="projects">
+          <h2>Projects</h2>
+          <ProjectDashboard />
+          <h3 className="more">More repositories</h3>
+          <ul className="projects">
+            {projects.filter((project) => !outputs[project.title]).map((project) => (
+              <li key={project.title}>
+                <a href={project.link} target="_blank" rel="noreferrer">
+                  <h3>{project.title} <ArrowUpRight size={18} /></h3>
+                  <p>{project.desc}</p>
+                  <span>{project.tags.join(', ')}</span>
                 </a>
-              );
-            })}
-          </div>
-          <a className="nav-email" href="mailto:shriniketheng@gmail.com">Email me</a>
-          <button className="menu-button" onClick={() => setMenuOpen((value) => !value)} aria-label="Toggle navigation">
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-          {menuOpen && (
-            <div className="mobile-menu">
-              {nav.map((item) => {
-                const page = item.toLowerCase();
-                return (
-                  <a key={item} href={`#${page}`} className={activePage === page ? 'active' : ''} onClick={(event) => { event.preventDefault(); goToPage(page); }}>
-                    {item}
-                  </a>
-                );
-              })}
-            </div>
-          )}
-        </nav>
-
-        <section id="home" className={pageClass('home', 'home-page')}>
-          <IntroScreen />
-        </section>
-
-        <section id="about" className={pageClass('about', 'content-page')}>
-          <div className="section-head"><p>About</p><h2>Shri Niketh R — Profile</h2></div>
-          <div className="about-layout">
-            <motion.div className="about-story panel" {...fadeUp}>
-              <Sparkles size={24} />
-              <img className="about-photo" src="/profile.png" alt="Shri Niketh R" />
-              <h3>Shri Niketh</h3>
-              <p>Hello! I am <strong>Shri Niketh R</strong>, a B.Tech student specializing in <strong>Computer Science Engineering (Artificial Intelligence and Data Analytics)</strong> with a strong passion for <strong>Software Engineering, Artificial Intelligence, Machine Learning, Generative AI, and Prompt Engineering</strong>.</p>
-              <p>I enjoy building intelligent software solutions that solve real-world problems through technology. My interests span AI-powered applications, full-stack web development, data-driven systems, and modern software engineering practices.</p>
-              <p>I continuously improve my technical expertise by developing practical projects, strengthening my software engineering fundamentals, and exploring emerging technologies.</p>
-              <p>Throughout my academic journey, I have worked on projects including <strong>NOVA AI</strong>, an <strong>AI-Based Grievance and Complaint Management System</strong>, and research work published in the <strong>R-Square Journal</strong>. These experiences have enhanced my understanding of AI application development, software design, teamwork, and innovation.</p>
-              <p>My technical skill set includes <strong>Python, HTML, CSS, JavaScript, React, SQL, Git, GitHub, Artificial Intelligence, Machine Learning, Generative AI, Prompt Engineering, and Data Analytics</strong>. I am committed to writing clean, maintainable code and continuously learning new technologies.</p>
-              <p>I believe in continuous learning, leadership, professionalism, and collaboration. My goal is to build impactful software products, contribute to innovative engineering teams, and grow into a highly skilled Software Engineer specializing in AI-driven technologies.</p>
-              <p>Thank you for visiting my portfolio. Feel free to explore my projects, GitHub repositories, certifications, and professional journey. I am always open to connecting with professionals, recruiters, and fellow developers.</p>
-            </motion.div>
-            <motion.div className="about-focus" {...fadeUp}>
-              {[
-                ['Current Goal', 'Build impactful AI-driven software products and grow into a skilled Software Engineer.'],
-                ['Core Interests', 'Software Engineering, Artificial Intelligence, Machine Learning, Generative AI, and Prompt Engineering.'],
-                ['Project Experience', 'NOVA AI, grievance management systems, R-Square Journal work, full-stack apps, and data projects.'],
-                ['Professional Values', 'Continuous learning, leadership, clean code, maintainability, collaboration, and professionalism.'],
-              ].map(([title, body]) => (
-                <div className="focus-card" key={title}><span>{title}</span><p>{body}</p></div>
-              ))}
-            </motion.div>
-          </div>
-          <div className="about-facts">
-            {[
-              ['Degree', 'B.Tech CSE - AI and Data Analytics'],
-              ['Batch', '2024 - 2028'],
-              ['Location', 'Chennai, India'],
-              ['Email', 'shriniketheng@gmail.com'],
-            ].map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
-          </div>
-        </section>
-
-        <section id="projects" className={pageClass('projects', 'content-page')}>
-          <div className="section-head split-head"><div><p>Projects</p><h2>Full GitHub project showcase.</h2></div><a href="https://github.com/Shriniketh59" target="_blank" rel="noreferrer">GitHub Profile <ArrowUpRight size={16} /></a></div>
-          <div className="projects-grid">
-            {projects.map((project, i) => (
-              <motion.a className="project-card" key={project.title} href={project.link} target="_blank" rel="noreferrer" {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.035 }}>
-                <div className="project-top"><BriefcaseBusiness size={22} /><span>{project.category}</span><ArrowUpRight size={18} /></div>
-                <h3>{project.title}</h3>
-                <p>{project.desc}</p>
-                <div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              </motion.a>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section id="experience" className={pageClass('experience', 'content-page')}>
-          <div className="section-head"><p>Experience</p><h2>Professional roadmap from learning to delivery.</h2></div>
-          <div className="roadmap-summary">
-            <div><strong>5</strong><span>roles and internships</span></div>
-            <div><strong>AI + Web</strong><span>core direction</span></div>
-            <div><strong>2025-2026</strong><span>hands-on timeline</span></div>
-          </div>
-          <div className="roadmap">
-            {experiences.map((exp, i) => (
-              <motion.article className="roadmap-item" key={exp.role + exp.org} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
-                <div className="roadmap-index">{String(i + 1).padStart(2, '0')}</div>
-                <div className="roadmap-card">
-                  <div className="roadmap-meta"><span>{exp.type}</span><strong>{exp.period}</strong></div>
+        <section id="experience">
+          <h2>Experience</h2>
+          <ol className="timeline">
+            {experiences.map((exp) => (
+              <li key={exp.role + exp.org}>
+                <div className="when">{exp.period}</div>
+                <div>
                   <h3>{exp.role}</h3>
-                  <p className="org">{exp.org}</p>
-                  <p className="location"><MapPin size={14} /> {exp.location}</p>
+                  <p className="org">{exp.org}, {exp.location}</p>
                   <ul>{exp.outcomes.map((item) => <li key={item}>{item}</li>)}</ul>
-                  <div className="tag-row">{exp.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
                 </div>
-              </motion.article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        <section id="skills" className={pageClass('skills', 'content-page skills-page')}>
-          <div className="section-head"><p>Skills</p><h2>Technical skills and management strengths.</h2></div>
-          <div className="skill-category-grid">
-            {[
-              {
-                title: 'Technical Skills',
-                score: '86%',
-                desc: 'Building AI-powered and full-stack software with clean interfaces, APIs, data workflows, and reliable tooling.',
-                items: ['React', 'JavaScript', 'HTML', 'CSS', 'Node.js', 'Express', 'Python', 'SQL', 'Git', 'GitHub', 'AI / ML', 'Generative AI', 'Prompt Engineering', 'Data Analytics'],
-              },
-              {
-                title: 'Management Skills',
-                score: '82%',
-                desc: 'Coordinating people, tasks, communication, and execution for projects, college activities, and product growth work.',
-                items: ['Leadership', 'Event Management', 'Marketing', 'Team Coordination', 'Communication', 'Planning', 'Documentation', 'Collaboration', 'Presentation', 'Problem Solving'],
-              },
-            ].map((group, i) => (
-              <motion.div className={`skill-category-card ${i === 1 ? 'management' : ''}`} key={group.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
-                <div className="skill-category-top"><span>{String(i + 1).padStart(2, '0')}</span><strong>{group.score}</strong></div>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div className="skills">
+            {skillGroups.map((group) => (
+              <div key={group.title}>
                 <h3>{group.title}</h3>
-                <p>{group.desc}</p>
-                <div className="skill-meter"><span style={{ width: group.score }} /></div>
-                <div className="tag-row">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-              </motion.div>
-            ))}
-          </div>
-          <div className="skill-stats">
-            {[
-              ['86%', 'Technical Stack', 'Frontend, backend, AI, databases, and engineering tools.'],
-              ['84%', 'AI Focus', 'Generative AI, prompt engineering, ML, and data analytics.'],
-              ['82%', 'Leadership', 'Team coordination, ownership, communication, and decision making.'],
-              ['80%', 'Growth & Events', 'Marketing, event planning, presentations, and execution.'],
-            ].map(([pct, label, body]) => (
-              <div key={label}>
-                <strong>{pct}</strong>
-                <span>{label}</span>
-                <p>{body}</p>
+                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
             ))}
           </div>
         </section>
 
-        <section id="languages" className={pageClass('languages', 'content-page')}>
-          <div className="section-head"><p>Languages</p><h2>Communication across technical and human contexts.</h2></div>
-          <div className="language-grid">
-            {languageItems.map((item, i) => (
-              <motion.div className="language-card" key={item.lang} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
-                <div className="language-top"><div><h3>{item.lang}</h3><p>{item.level}</p></div><strong>{item.pct}%</strong></div>
-                <div className="progress"><span style={{ width: `${item.pct}%` }} /></div>
-                <p>{item.use}</p>
-              </motion.div>
-            ))}
-          </div>
-          <div className="communication-panel panel">
-            <h3>Communication strengths</h3>
-            <div className="communication-grid">
-              {['Technical documentation', 'Project walkthroughs', 'Team updates', 'Interview readiness'].map((item) => <span key={item}><CheckCircle2 size={16} />{item}</span>)}
-            </div>
+        <section id="contact">
+          <h2>Contact</h2>
+          <p className="lede">I am open to software engineering internships, AI and data science opportunities, full-stack projects and collaborations.</p>
+          <div className="contact">
+            <a href="mailto:shriniketheng@gmail.com"><Mail size={18} /> shriniketheng@gmail.com</a>
+            <a href="tel:6369421899"><Phone size={18} /> 6369421899</a>
+            <a href="https://linkedin.com/in/shri-niketh-2337b0358" target="_blank" rel="noreferrer"><Linkedin size={18} /> LinkedIn</a>
+            <a href="https://github.com/Shriniketh59" target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
           </div>
         </section>
+      </main>
 
-        <section id="contact" className={pageClass('contact', 'content-page contact-page')}>
-          <motion.div className="contact-hero panel" {...fadeUp}>
-            <div>
-              <p className="eyebrow">Contact</p>
-              <h2>Let us discuss internships, projects, or AI-powered products.</h2>
-              <p>I am open to software engineering internships, AI/Data Science opportunities, full-stack projects, and professional collaborations.</p>
-              <div className="hero-actions">
-                <a href="mailto:shriniketheng@gmail.com" className="btn-primary"><Mail size={18} /> Send Email</a>
-                <a href="https://github.com/Shriniketh59" target="_blank" rel="noreferrer" className="btn-secondary"><Github size={18} /> GitHub</a>
-              </div>
-            </div>
-            <div className="contact-status">
-              <span>Availability</span>
-              <strong>Open for internships and entry-level roles</strong>
-              <p>Best fit: React, Node.js, Python, AI/ML, RAG, data analytics, and product engineering teams.</p>
-            </div>
-          </motion.div>
-          <div className="contact-grid">
-            <a href="mailto:shriniketheng@gmail.com"><Mail size={20} /><span>Email</span><strong>shriniketheng@gmail.com</strong></a>
-            <a href="tel:6369421899"><Phone size={20} /><span>Phone</span><strong>6369421899</strong></a>
-            <a href="https://linkedin.com/in/shri-niketh-2337b0358" target="_blank" rel="noreferrer"><Linkedin size={20} /><span>LinkedIn</span><strong>shri-niketh-2337b0358</strong></a>
-            <a href="https://github.com/Shriniketh59" target="_blank" rel="noreferrer"><Github size={20} /><span>GitHub</span><strong>Shriniketh59</strong></a>
-          </div>
-        </section>
-
-        <footer>Designed and built by <strong>Shri Niketh R</strong> - 2026</footer>
-      </motion.div>
+      <footer>Designed and built by Shri Niketh R, 2026</footer>
+    </>
   );
 }
