@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react';
+import { certifications, projects } from './data.js';
 import { ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
 
 const Github = ({ size = 20 }) => React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, React.createElement('path', { d: 'M12 .5C5.65 .5 .5 5.65 .5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18.91-.25 1.89-.38 2.87-.38.98 0 1.96.13 2.87.38 2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35 .5 12 .5Z' }));
 
 const Linkedin = ({ size = 20 }) => React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, React.createElement('path', { d: 'M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01Z' }));
 
-const nav = ['Home', 'Introduction', 'Projects', 'Experience', 'Skills', 'Contact'];
+const nav = ['Home', 'Introduction', 'Projects', 'Experience', 'Skills', 'Certifications', 'Contact'];
+
+const languageItems = [
+  { lang: 'Tamil', level: 'Native proficiency' },
+  { lang: 'English', level: 'Intermediate' },
+];
 
 const experiences = [
   {
@@ -59,186 +65,133 @@ const experiences = [
   },
 ];
 
-const projects = [
-  {
-    title: 'AVENZA AI',
-    desc: 'Multi-agent RAG assistant with 12 specialist agents that read documents, analyse images and check figures, citing sources and able to run local LLMs through Ollama.',
-    tags: ['Next.js', 'Flask', 'ChromaDB', 'RAG'],
-    link: 'https://github.com/Shriniketh59/avenza-ai',
-  },
-  {
-    title: 'Longitudinal Brain Tumour Segmentation',
-    desc: 'Classifies and segments brain tumours in MRI scans: 94.5% accuracy on 1,600 test images and 0.838 mean Dice on 24 MRI volumes. For research use only.',
-    tags: ['PyTorch', 'MONAI', 'FastAPI', 'Next.js'],
-    link: 'https://github.com/Shriniketh59/longitudinal-brain-tumour-segmentation',
-  },
-  {
-    title: 'SRIHER Yoga Club Website',
-    desc: 'Mobile-first website for the yoga community at Sri Ramachandra Institute of Higher Education and Research.',
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-    link: 'https://github.com/Shriniketh59/sriher-yoga-club',
-  },
-  {
-    title: 'Nova AI',
-    category: 'Agentic AI Platform',
-    desc: 'Agentic task automation that breaks goals into steps, calls tools and keeps long-term memory in ChromaDB.',
-    tags: ['Python', 'RAG', 'Agents', 'LLM'],
-    link: 'https://github.com/Shriniketh59/Nova-AI',
-  },
-  {
-    title: 'R-Square Hospitals Journal',
-    category: 'Healthcare Web App',
-    desc: 'Medical journal workflow with role-based access, reviewer/admin flows, AI search concepts, notifications, and analytics.',
-    tags: ['JavaScript', 'React', 'Express', 'Healthcare'],
-    link: 'https://github.com/Shriniketh59/R-Square-Hospitals-Journal',
-  },
-  {
-    title: 'Toy Manufacture Forecasting',
-    category: 'Predictive Analytics',
-    desc: 'Comparative analysis of forecasting models for manufacturing demand, designed as a data science notebook project.',
-    tags: ['Jupyter', 'Forecasting', 'ML', 'Analytics'],
-    link: 'https://github.com/Shriniketh59/Comparative-Analysis-of-Predictive-Models-for-Toy-Manufacture-Forecasting',
-  },
-  {
-    title: 'AI Aircraft Collision Analysis',
-    category: 'Safety AI',
-    desc: 'Notebook-based analysis project exploring AI-assisted aircraft collision risk and decision-support concepts.',
-    tags: ['Jupyter', 'AI', 'Risk Analysis'],
-    link: 'https://github.com/Shriniketh59/AI-Based-Aircraft-Collision-System-Analysis-',
-  },
-  {
-    title: 'Restaurant Demand Forecasting',
-    category: 'Operations AI',
-    desc: 'AI demand forecasting and inventory optimization concept for food and restaurant service workflows.',
-    tags: ['Python', 'Forecasting', 'Optimization'],
-    link: 'https://github.com/Shriniketh59/Food-Restaurant-Services---AI-Demand-Forecasting-and-Inventory-Optimization',
-  },
-  {
-    title: 'Citizen Grievance Sentiment System',
-    category: 'Public Sector AI',
-    desc: 'Classifies public complaints by category and sentiment and forecasts complaint trends.',
-    tags: ['Python', 'NLTK', 'BERT'],
-    link: 'https://github.com/Shriniketh59/Government-Public-Sector---AI-Driven-Citizen-Grievance-Sentiment-Analysis-System',
-  },
-  {
-    title: 'Machine Learning Tasks',
-    category: 'ML Practice Lab',
-    desc: 'Collection of machine learning task notebooks for practice, experimentation, and strengthening fundamentals.',
-    tags: ['Jupyter', 'Machine Learning', 'Practice'],
-    link: 'https://github.com/Shriniketh59/Machine_Learning_Tasks',
-  },
-  {
-    title: 'Student Management System',
-    category: 'Java Application',
-    desc: 'Java-based student management project focused on CRUD structure, object-oriented design, and data handling.',
-    tags: ['Java', 'OOP', 'CRUD'],
-    link: 'https://github.com/Shriniketh59/Student-Management-System',
-  },
-  {
-    title: 'DAA Laboratory',
-    category: 'Algorithms Lab',
-    desc: 'Design and analysis of algorithms laboratory work with C implementations and core algorithm practice.',
-    tags: ['C', 'Algorithms', 'DSA'],
-    link: 'https://github.com/Shriniketh59/Design-and-analysis-of-algorithm-laboratory-',
-  },
-  {
-    title: 'Small Business Network Vulnerabilities',
-    category: 'Cybersecurity Study',
-    desc: 'Security analysis project studying common vulnerabilities and defensive considerations in small-business networks.',
-    tags: ['Security', 'Networking', 'Research'],
-    link: 'https://github.com/Shriniketh59/Some-vulnerabilities-of-small-business-networks',
-  },
-  {
-    title: 'GitHub Profile README',
-    category: 'Developer Branding',
-    desc: 'Profile repository used to present GitHub identity, technical focus, and developer presence.',
-    tags: ['GitHub', 'Profile', 'Portfolio'],
-    link: 'https://github.com/Shriniketh59/Shriniketh59',
-  },
-];
-
-
-const languageItems = [
-  { lang: 'Tamil', level: 'Native proficiency' },
-  { lang: 'English', level: 'Intermediate' },
-];
-
 const skillGroups = [
-  { title: 'Programming', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'C', 'HTML', 'CSS'] },
-  { title: 'Advanced AI', items: ['Generative AI', 'LLMs', 'RAG', 'Agentic AI', 'Prompt and Context Engineering', 'MCP', 'NLP'] },
-  { title: 'AI frameworks', items: ['PyTorch', 'MONAI', 'TensorFlow', 'scikit-learn', 'XGBoost', 'NLTK', 'Pandas', 'NumPy'] },
-  { title: 'Web and tools', items: ['Next.js', 'FastAPI', 'Flask', 'Ollama', 'ChromaDB', 'Whisper', 'Git', 'MySQL'] },
-  { title: 'AI tools', items: ['Claude Code', 'OpenAI Codex', 'Google Gemini'] },
-  { title: 'Connectors', items: ['GitHub', 'Wispr Flow', 'API Integration'] },
-  { title: 'Management', items: ['Leadership', 'Event Management', 'Marketing', 'Team Coordination', 'Communication', 'Planning', 'Documentation', 'Collaboration', 'Presentation', 'Problem Solving'] },
+  { title: 'Programming', about: "Languages used across web apps, machine learning notebooks and algorithm lab work.", items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'C', 'HTML', 'CSS'] },
+  { title: 'Advanced AI', about: "Building assistants and agents that retrieve, reason and call tools.", items: ['Generative AI', 'LLMs', 'RAG', 'Agentic AI', 'Prompt and Context Engineering', 'MCP', 'NLP'] },
+  { title: 'AI frameworks', about: "Training, evaluating and analysing models.", items: ['PyTorch', 'MONAI', 'TensorFlow', 'scikit-learn', 'XGBoost', 'NLTK', 'Pandas', 'NumPy'] },
+  { title: 'Web and tools', about: "Putting models behind usable applications.", items: ['Next.js', 'FastAPI', 'Flask', 'Ollama', 'ChromaDB', 'Whisper', 'Git', 'MySQL'] },
+  { title: 'AI tools', about: "Assistants used while building.", items: ['Claude Code', 'OpenAI Codex', 'Google Gemini'] },
+  { title: 'Connectors', about: "Linking applications with outside services.", items: ['GitHub', 'Wispr Flow', 'API Integration'] },
+  { title: 'Management', about: "Leading the Yoga Club, events and marketing work.", items: ['Leadership', 'Event Management', 'Marketing', 'Team Coordination', 'Communication', 'Planning', 'Documentation', 'Collaboration', 'Presentation', 'Problem Solving'] },
 ];
 
-const certifications = [
-  { name: 'Claude Code 101', issuer: 'Anthropic (Claude Academy)', date: 'Nov 2026' },
-  { name: 'Foundations of AI', issuer: 'Microsoft', date: 'Mar 2026' },
-  { name: 'Explore Machine Learning using Python', issuer: 'Infosys Springboard', date: 'Feb 2026' },
-];
+function currentRoute() {
+  const [name, slug] = window.location.hash.replace('#', '').split('/');
+  return { page: nav.find((item) => item.toLowerCase() === name) ?? 'Home', slug };
+}
 
-const outputs = {
-  'AVENZA AI': [['avenza-sources', 'Answer with cited sources'], ['avenza-flow', 'Diagram redrawn as a flow chart'], ['avenza-files', 'Invoice checked against a contract']],
-  'Longitudinal Brain Tumour Segmentation': [['brain-dashboard', 'Study dashboard'], ['brain-segment', 'Tumour subregion segmentation'], ['brain-performance', 'Scores on held-out data']],
-  'Restaurant Demand Forecasting': [['food-forecast', 'Forecasts compared with actual sales']],
-  'AI Aircraft Collision Analysis': [['aircraft-shap', 'SHAP feature influence']],
-  'Machine Learning Tasks': [['ml-importance', 'Feature importance'], ['ml-price', 'Price range against rating']],
-};
-
-function ProjectDashboard() {
-  const featured = projects.filter((project) => outputs[project.title]);
-  const [title, setTitle] = useState(featured[0].title);
-  const [shot, setShot] = useState(0);
-  const project = featured.find((item) => item.title === title);
-  const [file, caption] = outputs[title][shot];
+function Pager({ base, items, index, label }) {
+  const previous = items[index - 1];
+  const next = items[index + 1];
+  const href = (item) => `#${base}${item.slug ?? item.toLowerCase()}`;
 
   return (
-    <div className="dashboard">
-      <div className="dash-list">
-        {featured.map((item) => (
-          <button type="button" key={item.title} aria-pressed={item.title === title} onClick={() => { setTitle(item.title); setShot(0); }}>
-            {item.title}
-          </button>
-        ))}
-      </div>
-      <div className="dash-view">
-        <a href={`/outputs/${file}.webp`} target="_blank" rel="noreferrer" className="screen">
-          <img src={`/outputs/${file}.webp`} alt={`${title}: ${caption}`} />
-        </a>
-        <div className="shots">
-          {outputs[title].map(([id, label], i) => (
-            <button type="button" key={id} aria-pressed={i === shot} onClick={() => setShot(i)}>{label}</button>
-          ))}
-        </div>
-        <h3>{project.title}</h3>
-        <p>{project.desc}</p>
-        <p className="tags">{project.tags.join(', ')}</p>
-        <a className="repo" href={project.link} target="_blank" rel="noreferrer">View code on GitHub <ArrowUpRight size={16} /></a>
-      </div>
+    <div className="pager">
+      {previous ? <a href={href(previous)}>Previous: {label(previous)}</a> : <span />}
+      {next ? <a className="next" href={href(next)}>Next: {label(next)}</a> : <span />}
     </div>
   );
 }
 
-function currentPage() {
-  const name = window.location.hash.replace('#', '').toLowerCase();
-  return nav.find((item) => item.toLowerCase() === name) ?? 'Home';
+function ProjectList() {
+  return (
+    <section>
+      <h2>Projects</h2>
+      <p className="lede">Open a project to read what it does and see its output.</p>
+      <ul className="projects">
+        {projects.map((project) => (
+          <li key={project.slug}>
+            <a href={`#projects/${project.slug}`}>
+              {project.shots[0]
+                ? <img src={`/outputs/${project.shots[0].file}.webp`} alt="" loading="lazy" />
+                : <div className="thumb">{project.tags.slice(0, 3).join(', ')}</div>}
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function ProjectPage({ project }) {
+  return (
+    <section className="detail">
+      <a className="back" href="#projects">All projects</a>
+      <h2>{project.title}</h2>
+      <p className="lede">{project.summary}</p>
+      <ul className="points">{project.points.map((point) => <li key={point}>{point}</li>)}</ul>
+      <p className="tags">{project.tags.join(', ')}</p>
+      <a className="repo" href={project.link} target="_blank" rel="noreferrer">View code on GitHub <ArrowUpRight size={16} /></a>
+      {project.note && <p className="note">{project.note}</p>}
+      {(project.shots.length > 0 || project.text.length > 0) && <h3 className="more">Output</h3>}
+      {project.shots.map((shot) => (
+        <figure key={shot.file}>
+          <a href={`/outputs/${shot.file}.webp`} target="_blank" rel="noreferrer">
+            <img src={`/outputs/${shot.file}.webp`} alt={`${project.title}: ${shot.caption}`} loading="lazy" />
+          </a>
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))}
+      {project.text.map((item) => (
+        <figure key={item.caption}>
+          <pre>{item.body}</pre>
+          <figcaption>{item.caption}</figcaption>
+        </figure>
+      ))}
+    </section>
+  );
+}
+
+function CertificationList() {
+  return (
+    <section>
+      <h2>Certifications</h2>
+      <ul className="certs">
+        {certifications.map((cert) => (
+          <li key={cert.slug}>
+            <a href={`#certifications/${cert.slug}`}>
+              {cert.image && <img src={cert.image} alt="" />}
+              <h3>{cert.name}</h3>
+              <p>{cert.issuer}, {cert.date}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function CertificationPage({ cert }) {
+  return (
+    <section className="detail">
+      <a className="back" href="#certifications">All certifications</a>
+      <h2>{cert.name}</h2>
+      <p className="org">{cert.issuer}, {cert.date}</p>
+      <p className="lede">{cert.about}</p>
+      <p className="tags">{cert.skills.join(', ')}</p>
+      {cert.image && <figure><img src={cert.image} alt={`${cert.name} certificate`} /></figure>}
+    </section>
+  );
 }
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [page, setPage] = useState(currentPage);
+  const [{ page, slug }, setRoute] = useState(currentRoute);
 
   useEffect(() => {
     const onHashChange = () => {
-      setPage(currentPage());
+      setRoute(currentRoute());
       setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  const project = page === 'Projects' ? projects.find((item) => item.slug === slug) : undefined;
+  const cert = page === 'Certifications' ? certifications.find((item) => item.slug === slug) : undefined;
 
   return (
     <>
@@ -252,7 +205,9 @@ export default function App() {
         </div>
       </nav>
 
-      <main>
+      <div className={page === 'Home' ? 'backdrop home' : 'backdrop'} aria-hidden="true" />
+
+      <main key={`${page}/${slug ?? ''}`} className={page === 'Home' ? 'scene home' : 'scene'}>
         {page === 'Home' && (
         <section className="about">
           <img src="/profile.png" alt="Shri Niketh R" />
@@ -286,24 +241,7 @@ export default function App() {
         </section>
         )}
 
-        {page === 'Projects' && (
-        <section>
-          <h2>Projects</h2>
-          <ProjectDashboard />
-          <h3 className="more">More repositories</h3>
-          <ul className="projects">
-            {projects.filter((project) => !outputs[project.title]).map((project) => (
-              <li key={project.title}>
-                <a href={project.link} target="_blank" rel="noreferrer">
-                  <h3>{project.title} <ArrowUpRight size={18} /></h3>
-                  <p>{project.desc}</p>
-                  <span>{project.tags.join(', ')}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-        )}
+        {page === 'Projects' && (project ? <ProjectPage project={project} /> : <ProjectList />)}
 
         {page === 'Experience' && (
         <section>
@@ -330,18 +268,15 @@ export default function App() {
             {skillGroups.map((group) => (
               <div key={group.title}>
                 <h3>{group.title}</h3>
+                <p>{group.about}</p>
                 <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
             ))}
           </div>
-          <h2 className="certs-title">Certifications</h2>
-          <ul className="certs">
-            {certifications.map((cert) => (
-              <li key={cert.name}><h3>{cert.name}</h3><p>{cert.issuer}, {cert.date}</p></li>
-            ))}
-          </ul>
         </section>
         )}
+
+        {page === 'Certifications' && (cert ? <CertificationPage cert={cert} /> : <CertificationList />)}
 
         {page === 'Contact' && (
         <section>
@@ -355,8 +290,11 @@ export default function App() {
           </div>
         </section>
         )}
-      </main>
 
+        {project && <Pager base="projects/" items={projects} index={projects.indexOf(project)} label={(item) => item.title} />}
+        {cert && <Pager base="certifications/" items={certifications} index={certifications.indexOf(cert)} label={(item) => item.name} />}
+        {!project && !cert && <Pager base="" items={nav} index={nav.indexOf(page)} label={(item) => item} />}
+      </main>
       <footer>Designed and built by Shri Niketh R, 2026</footer>
     </>
   );
