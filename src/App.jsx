@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { certifications, projects } from './data.js';
-import { ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, Mail, Menu, Phone, Volume2, X } from 'lucide-react';
 
 const Github = ({ size = 20 }) => React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, React.createElement('path', { d: 'M12 .5C5.65 .5 .5 5.65 .5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18.91-.25 1.89-.38 2.87-.38.98 0 1.96.13 2.87.38 2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35 .5 12 .5Z' }));
 
 const Linkedin = ({ size = 20 }) => React.createElement('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }, React.createElement('path', { d: 'M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0h.01Z' }));
 
-const nav = ['Home', 'Introduction', 'Projects', 'Experience', 'Skills', 'Certifications', 'Contact'];
+const nav = ['Introduction', 'Home', 'Projects', 'Experience', 'Skills', 'Certifications', 'Contact'];
 
 const languageItems = [
   { lang: 'Tamil', level: 'Native proficiency' },
@@ -19,49 +19,49 @@ const experiences = [
     org: 'Sri Ramachandra Institute of Higher Education and Research',
     period: 'Oct 2026 - Present',
     location: 'Chennai, On-site',
-    outcomes: ['Lead and coordinate the SRIHER Yoga Club, including event planning and execution.', 'Organise student participation in yoga sessions, awareness programmes and university events.'],
+    outcomes: ["Lead and coordinate the SRIHER Yoga Club and support the planning and execution of yoga activities and events.", "Organise student participation in yoga sessions, awareness programmes and university events.", "Collaborate with club members and university stakeholders to promote yoga, wellness, discipline and a healthy student lifestyle.", "Take responsibility for team coordination, event planning, communication and club initiatives."],
   },
   {
     role: 'Full Stack Developer (SaaS)',
     org: 'Aspiration Cleantech Ventures',
     period: 'May 2026 - Jul 2026',
     location: 'Chennai, Hybrid',
-    outcomes: ['Developed and maintained SaaS web applications with responsive interfaces and backend APIs.', 'Integrated databases and implemented authentication and authorisation.'],
+    outcomes: ["Developed and maintained SaaS web applications using full-stack technologies.", "Built responsive user interfaces and secure backend APIs, integrated databases and implemented authentication and authorisation.", "Debugged, tested and optimised performance with cross-functional teams using Git."],
   },
   {
     role: 'Digital Marketing Intern',
     org: 'Aspiration Cleantech Ventures',
     period: 'Jun 2026 - Jul 2026',
     location: 'Chennai, Hybrid',
-    outcomes: ['Helped plan and run campaigns, social content and email marketing.', 'Did keyword research, basic SEO and campaign performance reporting.'],
+    outcomes: ["Assisted in planning and running digital marketing campaigns across online platforms.", "Created and scheduled social media content to improve engagement and brand visibility.", "Researched markets, competitors and keywords, and supported basic SEO.", "Monitored campaign performance with analytics tools and prepared reports."],
   },
   {
     role: 'Data Science Intern',
     org: 'Infotact Solutions',
     period: 'Apr 2026 - Jun 2026',
     location: 'Bengaluru, Remote',
-    outcomes: ['Assisted with data collection, preprocessing and exploratory analysis in Python.', 'Visualised trends and developed basic machine learning models.'],
+    outcomes: ["Assisted with data collection, preprocessing and exploratory analysis.", "Used Python to clean datasets, visualise trends and develop basic machine learning models.", "Helped improve data quality and generate reports."],
   },
   {
     role: 'Machine Learning Intern',
     org: 'Cognifyz Technologies',
     period: 'Apr 2026 - May 2026',
     location: 'Nagpur, Remote',
-    outcomes: ['Assisted with preprocessing, feature engineering and model development.', 'Evaluated model performance and documented results.'],
+    outcomes: ["Assisted with data preprocessing, feature engineering and model development in Python.", "Analysed datasets, evaluated model performance and documented results."],
   },
   {
     role: 'Cyber Security Analyst',
     org: 'Infotact Solutions',
     period: 'May 2025 - Jun 2026',
     location: 'Bengaluru',
-    outcomes: ['Helped identify vulnerabilities and monitor security events.', 'Supported vulnerability assessment, network security analysis and documentation.'],
+    outcomes: ["Assisted in identifying security vulnerabilities and monitoring security events.", "Supported vulnerability assessment, network security analysis and security documentation.", "Gained hands-on experience in risk assessment and incident response."],
   },
   {
     role: 'Mobile App Developer Intern',
     org: 'Road Pilot',
     period: 'May 2024 - Jul 2024',
     location: 'Uttar Pradesh, Remote',
-    outcomes: ['Contributed to the design and development of the Road Pilot mobile app.', 'Took part in debugging, testing and performance work.'],
+    outcomes: ["Contributed to the design and development of the Road Pilot mobile application.", "Implemented functionality, improved user experience and integrated backend services where required.", "Took part in debugging, testing and performance optimisation."],
   },
 ];
 
@@ -75,9 +75,50 @@ const skillGroups = [
   { title: 'Management', about: "Leading the Yoga Club, events and marketing work.", items: ['Leadership', 'Event Management', 'Marketing', 'Team Coordination', 'Communication', 'Planning', 'Documentation', 'Collaboration', 'Presentation', 'Problem Solving'] },
 ];
 
+// Logos as shown on LinkedIn; a name without one falls back to its initials.
+const logos = {
+  'Sri Ramachandra Institute of Higher Education and Research': '/logos/sriher.png',
+  'Aspiration Cleantech Ventures': '/logos/aspiration.png',
+  'Infotact Solutions': '/logos/infotact.png',
+  'Cognifyz Technologies': '/logos/cognifyz.png',
+  'Road Pilot': '/logos/roadpilot.png',
+  'Anthropic (Claude Academy)': '/logos/anthropic.png',
+  Microsoft: '/logos/microsoft.png',
+  'Infosys Springboard': '/logos/infosys.png',
+};
+
+function Logo({ name }) {
+  const initials = name.replace(/\(.*\)/, '').split(' ').filter((word) => /^[A-Z]/.test(word)).slice(0, 2).map((word) => word[0]).join('');
+
+  return logos[name]
+    ? <img className="logo" src={logos[name]} alt="" />
+    : <span className="logo initials" aria-hidden="true">{initials}</span>;
+}
+
+function IntroVideo() {
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const playWithSound = () => {
+    const video = videoRef.current;
+    video.muted = false;
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  };
+
+  return (
+    <section className="intro-screen">
+      <h1 className="sr-only">Introduction to Shri Niketh R</h1>
+      <video ref={videoRef} src="/intro.mp4" poster="/intro-poster.jpg" controls playsInline muted autoPlay={!reduceMotion} onVolumeChange={(event) => setMuted(event.target.muted)} />
+      {muted && <button type="button" className="sound" onClick={playWithSound}><Volume2 size={18} /> Play with sound</button>}
+    </section>
+  );
+}
+
 function currentRoute() {
   const [name, slug] = window.location.hash.replace('#', '').split('/');
-  return { page: nav.find((item) => item.toLowerCase() === name) ?? 'Home', slug };
+  return { page: nav.find((item) => item.toLowerCase() === name) ?? 'Introduction', slug };
 }
 
 function Pager({ base, items, index, label }) {
@@ -152,7 +193,7 @@ function CertificationList() {
         {certifications.map((cert) => (
           <li key={cert.slug}>
             <a href={`#certifications/${cert.slug}`}>
-              {cert.image && <img src={cert.image} alt="" />}
+              <Logo name={cert.issuer} />
               <h3>{cert.name}</h3>
               <p>{cert.issuer}, {cert.date}</p>
             </a>
@@ -167,6 +208,7 @@ function CertificationPage({ cert }) {
   return (
     <section className="detail">
       <a className="back" href="#certifications">All certifications</a>
+      <Logo name={cert.issuer} />
       <h2>{cert.name}</h2>
       <p className="org">{cert.issuer}, {cert.date}</p>
       <p className="lede">{cert.about}</p>
@@ -196,7 +238,7 @@ export default function App() {
   return (
     <>
       <nav className="nav">
-        <a className="brand" href="#home">Shri Niketh R</a>
+        <a className="brand" href="#introduction">Shri Niketh R</a>
         <button type="button" className="menu-button" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -234,12 +276,7 @@ export default function App() {
         </section>
         )}
 
-        {page === 'Introduction' && (
-        <section>
-          <h2>Introduction</h2>
-          <video className="intro" src="/intro.mp4" poster="/intro-poster.jpg" controls playsInline preload="metadata" />
-        </section>
-        )}
+        {page === 'Introduction' && <IntroVideo />}
 
         {page === 'Projects' && (project ? <ProjectPage project={project} /> : <ProjectList />)}
 
@@ -250,6 +287,7 @@ export default function App() {
             {experiences.map((exp) => (
               <li key={exp.role + exp.org}>
                 <div className="when">{exp.period}</div>
+                <Logo name={exp.org} />
                 <div>
                   <h3>{exp.role}</h3>
                   <p className="org">{exp.org}, {exp.location}</p>

@@ -46,7 +46,16 @@ dl div { background: var(--panel); padding: 0.9rem 1.1rem; }
 dt { color: var(--muted); font-size: 0.8125rem; }
 dd { font-weight: 500; font-size: 0.9375rem; }
 
-.intro { display: block; width: 100%; max-height: 75svh; aspect-ratio: 16 / 9; background: #0b1214; border-radius: 10px; }
+main.scene:has(.intro-screen) { width: 100%; }
+.intro-screen { position: relative; padding: 0; height: calc(100svh - 4rem); min-height: 14rem; background: #000; }
+.intro-screen video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.intro-screen + .pager { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.sound { position: absolute; top: 1rem; right: 1rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; font: inherit; font-weight: 500; color: var(--page); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.logo { width: 5rem; height: 5rem; flex: none; object-fit: contain; padding: 0.35rem; border-radius: 10px; background: #fff; }
+.logo.initials { display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); font-weight: 700; font-size: 1.25rem; }
+.certs .logo { margin-bottom: 1rem; }
+.detail .logo { display: grid; margin-bottom: 1rem; }
 
 .repo { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; color: var(--accent); font-weight: 500; }
 .tags { color: var(--accent); font-size: 0.9375rem; margin-top: 1rem; }
@@ -66,7 +75,7 @@ figure img { display: block; max-width: 100%; margin-inline: auto; border: 1px s
 figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.9375rem; text-align: center; }
 pre { overflow-x: auto; padding: 1.25rem; background: #03050a; border: 1px solid var(--line); border-radius: 10px; font: 0.9375rem/1.4 ui-monospace, Consolas, monospace; }
 
-.timeline > li { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.timeline > li { display: grid; grid-template-columns: 11rem 5rem 1fr; gap: 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
 .when { color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
 .org { color: var(--accent); margin-bottom: 0.6rem; font-size: 0.9375rem; }
 .timeline ul { list-style: disc; padding-left: 1.1rem; max-width: 70ch; color: var(--muted); }
@@ -120,3 +129,4 @@ pre { overflow-x: auto; padding: 1.25rem; background: #03050a; border: 1px solid
   .backdrop.home::after { background: rgba(6, 8, 13, 0.76); }
 }
 @media (prefers-reduced-motion: reduce) { .backdrop::before, .scene { animation: none; } }
+@media (max-width: 960px) { .intro-screen { height: auto; aspect-ratio: 16 / 9; min-height: 0; } .sound { top: 0.5rem; right: 0.5rem; padding: 0.35rem 0.6rem; font-size: 0.75rem; } }
